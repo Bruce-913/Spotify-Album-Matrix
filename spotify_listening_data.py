@@ -9,7 +9,7 @@ import time
 
 from dotenv import load_dotenv
 
-from art import ArtCache
+from matrix_art import ArtCache
 from spotify_client import (ForbiddenError, QuotaExceeded, ReauthRequired,
                             SpotifyClient, TransientError)
 

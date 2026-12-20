@@ -1,3 +1,4 @@
 requests
 Pillow
 python-dotenv
+rpi-ws281x; platform_machine == "armv7l" or platform_machine == "aarch64"
