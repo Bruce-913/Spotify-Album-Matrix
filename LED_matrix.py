@@ -1,5 +1,5 @@
 """Drive a 16x16 WS2812B matrix from a Raspberry Pi (GPIO18) with rpi_ws281x.
- pixel mapping, drawing, scrolling text
+
 Run anything that imports this with sudo (the library needs hardware access).
 
 Adjust the LAYOUT section to match YOUR panel. Use `sudo python matrix_test.py corners`
@@ -25,7 +25,11 @@ LED_FREQ_HZ = 800000
 LED_DMA = 10
 LED_CHANNEL = 0
 LED_INVERT = False      # True only if you use an inverting level shifter
-BRIGHTNESS = 40         # 0-255. Keep low: 256 LEDs at full white can pull ~15A. change to about 80-100 max since power supply only allows 6A
+BRIGHTNESS = 40         # 0-255 = brightest value any color channel can reach. Keep low:
+                        # 256 LEDs at full white can pull ~15A. Applied in software below.
+GAMMA = 1.8             # <2.2 keeps dim colors visible at low brightness (2.2 = "textbook")
+FLOOR_FROM = 24         # any pixel with a color value >= this never rounds to fully off...
+MIN_LEVEL = 1           # ...it gets at least this level on its strongest channel
 COLOR_ORDER = "GRB"     # WS2812B is usually GRB. If red/green look swapped, try "RGB".
 
 # ---- Layout (how the LED chain snakes across the panel) -----------------
@@ -34,8 +38,16 @@ SERPENTINE = True       # True: direction flips on every other column/row (zigza
 FLIP_X = False          # Mirror left-right if the picture is backwards.
 FLIP_Y = False          # Mirror top-bottom if the picture is upside down.
 
-# Gamma correction: LEDs look washed out without it, especially on album art.
-_GAMMA = [int(((i / 255) ** 2.2) * 255 + 0.5) for i in range(256)]
+# Gamma + brightness in ONE step, in floating point, rounded once at the end.
+# (Applying them separately lets dim values round down to 0 twice.)
+_LUT = [int(round(((i / 255) ** GAMMA) * BRIGHTNESS)) for i in range(256)]
+
+
+def _to_led(r, g, b):
+    out = [_LUT[r], _LUT[g], _LUT[b]]
+    if not any(out) and max(r, g, b) >= FLOOR_FROM:  # would vanish: keep it faintly lit
+        out = [MIN_LEVEL if c >= FLOOR_FROM else 0 for c in (r, g, b)]  # keeps grays gray
+    return out
 
 
 def xy_to_index(x, y):
@@ -91,7 +103,7 @@ class Matrix:
             order = {"GRB": ws.WS2811_STRIP_GRB, "RGB": ws.WS2811_STRIP_RGB}[COLOR_ORDER]
             self.strip = PixelStrip(
                 WIDTH * HEIGHT, LED_PIN, LED_FREQ_HZ, LED_DMA,
-                LED_INVERT, BRIGHTNESS, LED_CHANNEL, order,
+                LED_INVERT, 255, LED_CHANNEL, order,  # brightness handled in software
             )
             self.strip.begin()
         else:
@@ -108,7 +120,7 @@ class Matrix:
         for y in range(HEIGHT):
             for x in range(WIDTH):
                 r, g, b = px[x, y]
-                self.strip.setPixelColor(_INDEX[y][x], Color(_GAMMA[r], _GAMMA[g], _GAMMA[b]))
+                self.strip.setPixelColor(_INDEX[y][x], Color(*_to_led(r, g, b)))
         self.strip.show()
 
     def fill(self, color):
