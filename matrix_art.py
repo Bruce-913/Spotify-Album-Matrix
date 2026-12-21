@@ -5,7 +5,7 @@ from io import BytesIO
 
 import requests
 from PIL import Image
-
+from light_correction import fix_light
 
 # ---- Dark-cover boost ---------------------------------------------------------
 # At very low panel brightness only a few of the brightest shades light up at all, so a dark
@@ -63,6 +63,7 @@ class ArtCache:
             img = img.resize(self.size, Image.Resampling.LANCZOS)
             if DARK_BOOST:
                 img = boost_dark(img)
+            img = fix_light(img)
         except Exception as e:
             print(f"[art] couldn't load album art: {e}")
             return None
