@@ -1,4 +1,4 @@
-"""Download album art, shrink it to matrix size, keep the last N in memory.
+"""Download album art, shrink it to matrix size, keep the last N=50 in memory.
 Nothing is written to disk, so there's no SD card wear and nothing to clean up."""
 from collections import OrderedDict
 from io import BytesIO

@@ -1,4 +1,4 @@
-"""Hardware test. Run with sudo, from the project folder, inside your venv:
+"""Hardware test: `colors`, `sweep`, `corners`, `text`. Run with sudo, from the project folder, inside your venv:
 
     sudo venv/bin/python matrix_test.py colors    # red, green, blue: checks color order
     sudo venv/bin/python matrix_test.py sweep     # lights LEDs 0,1,2... one at a time

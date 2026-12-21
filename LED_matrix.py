@@ -1,5 +1,5 @@
 """Drive a 16x16 WS2812B matrix from a Raspberry Pi (GPIO18) with rpi_ws281x.
-
+ pixel mapping, drawing, scrolling text
 Run anything that imports this with sudo (the library needs hardware access).
 
 Adjust the LAYOUT section to match YOUR panel. Use `sudo python matrix_test.py corners`
