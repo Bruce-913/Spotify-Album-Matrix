@@ -3,3 +3,5 @@ Pillow
 python-dotenv
 numpy
 rpi-ws281x; platform_machine == "armv7l" or platform_machine == "aarch64"
+gpiozero; platform_machine == "armv7l" or platform_machine == "aarch64"
+RPi.GPIO; platform_machine == "armv7l" or platform_machine == "aarch64"

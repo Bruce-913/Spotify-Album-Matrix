@@ -39,7 +39,7 @@ When logging in a friend, use a private/incognito window or log out of Spotify f
 
 ## Hardware Used
  
-Parts: Raspberry Pi 3 B+ with its own USB supply, BTF-Lighting 16x16 WS2812B matrix, separate 5V 6A LED power supply, 2 F-M Dupont wires, a way to join the supply to the panel's power wires.
+Parts: Raspberry Pi 3 B+ with its own USB supply, BTF-Lighting 16x16 WS2812B matrix, separate 5V 6A LED power supply, 2 F-M Dupont wires, a way to join the supply to the panel's power wires. Also 2 F-M dupont wires acting as on/off(or pause album).
 
 ### Wiring
  
@@ -51,6 +51,8 @@ Parts: Raspberry Pi 3 B+ with its own USB supply, BTF-Lighting 16x16 WS2812B mat
 | LED supply GND (-) | Panel separate **black** power wire |
 | Female plug **red** (5V) | **Leave unconnected** |
 | Male plug (DOUT, 5V, GND) | **Leave unconnected** (it is the chain output) |
+| Pi pin 9 (GND) | Panel female plug, **black** wire (ground) |
+| Pi pin 11 (GPIO18) | Panel female plug, **green/blue** wire (data in) |
  
 - Verify each wire against the small printed labels next to the panel's solder pads. Red/white/green is the usual convention, not a guarantee.
 - **Never connect any 5V wire between the panel and the Pi.** They have separate supplies.
