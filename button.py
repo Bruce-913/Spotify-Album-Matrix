@@ -64,6 +64,6 @@ class TouchButton:
 
 def gpio_reader(pin=PIN):
     """Returns a function that is True while the two wires are touching. Needs gpiozero."""
-    from gpiozero import Button
-    b = Button(pin, pull_up=True, bounce_time=None)   # internal pull-up; touching pulls it to GND
-    return lambda: b.is_pressed
+    from gpiozero import InputDevice
+    d = InputDevice(pin, pull_up=True)   # internal pull-up; touching pulls the pin to GND
+    return lambda: d.is_active           # with pull_up=True, "active" means pulled low = touching
